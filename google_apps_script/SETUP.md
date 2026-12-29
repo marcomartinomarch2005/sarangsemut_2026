@@ -45,7 +45,8 @@ Isi `API_URL` di `pengaturan.js`, lalu terbitkan ke GitHub Pages.
 1. Putuskan siapa yang boleh membuka Sheet pengaduan dan akun mana yang memiliki datanya.
 2. Hapus baris dan foto contoh, lalu hapus tulisan (UJI) dari nama berkas.
 3. Ubah `UJI` menjadi `false` di `pengaturan.js`, dan hapus baris `noindex` di `index.html` dan `form.html`.
-4. Pasang di Wix, lalu tutup Google Form lama setelah form baru terbukti menerima kiriman.
+4. Tentukan cara petugas tahu ada permohonan baru. Sekarang belum ada pemberitahuan otomatis.
+5. Pasang di Wix, lalu tutup Google Form lama setelah form baru terbukti menerima kiriman.
 
 ## Kalau bermasalah
 
@@ -53,4 +54,6 @@ Isi `API_URL` di `pengaturan.js`, lalu terbitkan ke GitHub Pages.
 |---|---|
 | "Belum terkirim. Periksa koneksi internet" padahal internet lancar | Akses deployment belum **Anyone**, atau URL bukan yang `/exec` |
 | "Server bermasalah" | Lihat **Executions** di Apps Script; biasanya nama tab berubah atau terhapus. `siapkan` membuat ulang tab yang hilang; berkas yang terhapus dipulihkan dari Sampah Drive |
+| Jendela izin Google tidak muncul atau langsung batal | Pop-up diblokir. Buka proyeknya di Chrome atau Edge biasa dan izinkan pop-up untuk `script.google.com` |
+| "Properti SHEET_ID belum ada" | Fungsi yang dijalankan bukan `siapkan`. Ganti pilihannya di sebelah tombol Run |
 | "Sedang banyak kiriman" | Batas 20 kiriman per menit tercapai |
