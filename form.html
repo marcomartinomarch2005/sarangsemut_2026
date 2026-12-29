@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ajukan Layanan · Sarang Semut</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="tema.css">
+<style>
+@media (min-width:900px){.app{grid-template-columns:72px minmax(0,1fr) 262px}}
+.contoh{grid-area:1/3;align-self:center;justify-self:end;padding:5px 12px;border-radius:8px;background:var(--kuning);color:#3d2f00;font-size:12px;font-weight:700}
+.atas{display:contents}
+.balik{display:none}
+.atas h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tab span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#c7def4;color:var(--biru);font-size:12px;font-weight:800}
+.tab .lewat{color:var(--hijau-tua)}
+.tab .lewat span{background:var(--hijau-tua);color:#fff}
+.tab .kini span{background:var(--biru);color:#fff}
+.tab .kini::before{display:none}
+
+/* kolom kanan */
+.info{flex:1;min-height:0;overflow:auto;padding:14px 16px;scrollbar-width:thin;scrollbar-color:#a9c6e6 transparent}
+.info h2{font-size:17px;margin:5px 0 2px}
+.info p{font-size:12.5px}
+.info .judul-kecil{font-size:11px}
+.info .judul-kecil:not(:first-child){margin-top:13px}
+.info ol{list-style:none;padding:0;margin-top:9px}
+.info li{position:relative;display:flex;gap:10px;padding-bottom:8px;font-size:12.5px;line-height:1.42}
+.info li span{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--biru);color:#fff;font-size:11px;font-weight:800}
+.info li:not(:last-child)::before{content:"";position:absolute;left:9px;top:20px;bottom:0;width:2px;background:var(--line)}
+.bantuan{flex:none;padding:15px 16px;border-radius:20px;color:#fff;background:radial-gradient(120% 160% at 100% 0,#00a65173 0,transparent 55%),var(--gradasi);box-shadow:var(--shadow)}
+.bantuan h2{font-size:16px}
+.bantuan p{margin:3px 0 11px;font-size:12.5px;line-height:1.5;color:#ffffffd9}
+
+/* panel isi */
+form{grid-area:2/2;display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.isi{flex:1;min-height:0;overflow:auto;padding:12px 20px;scrollbar-width:thin;scrollbar-color:#a9c6e6 transparent}
+.isi h2{font-size:19px;outline:none}
+.isi > p{margin:2px 0 10px;color:var(--muted)}
+.isi > .salah{margin:8px 0 0;color:var(--merah)}
+.kaki{flex:none;display:flex;justify-content:space-between;gap:10px;padding:9px 20px;background:#f1f7fd;border-top:1px solid var(--line)}
+.btn{height:40px;padding:0 18px;border:1px solid #a9c6e6;border-radius:8px;background:#fff;color:var(--biru);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--soft)}
+.btn.utama{background:var(--biru);border-color:var(--biru);color:#fff;box-shadow:0 4px 12px #00428240}
+.btn.utama:hover{background:#003466}
+.btn.kirim{background:var(--hijau-tua);border-color:var(--hijau-tua);color:#fff;box-shadow:0 4px 12px #007a3d45}
+.btn.kirim:hover{background:#00622f}
+.btn:disabled{opacity:.6;cursor:progress}
+
+/* langkah 1 */
+.perlu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.perlu .gambar{display:grid;place-items:center;width:52px;height:42px;margin-bottom:5px;border-radius:8px;background:var(--w);color:var(--t)}
+.perlu .gambar svg{width:25px;height:25px}
+.perlu label:has(:checked) .gambar{background:#fff;color:var(--biru)}
+.perlu label{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:8px;background:#e6f1fc;cursor:pointer}
+.perlu label:hover{background:#c7def4}
+.perlu input{position:absolute;opacity:0;pointer-events:none}
+.perlu b{font-size:15px;font-weight:800}
+.perlu b + span{color:#43587a;font-size:13px}
+.perlu small{margin-top:auto;padding-top:8px;font-size:12px;font-weight:700;color:var(--hijau-tua)}
+.perlu label:has(:checked){background:var(--biru);color:#fff;box-shadow:0 4px 12px #00428235}
+.perlu label:has(:checked) b + span{color:#cfe2f6}
+.perlu label:has(:checked) small{color:var(--kuning)}
+.perlu label:has(:focus-visible),.pil label:has(:focus-visible){outline:3px solid #f2a900;outline-offset:2px}
+
+/* isian */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.f{min-width:0;border:0;margin:0;padding:0}
+.f.penuh{grid-column:1/-1}
+.f > label,.f legend{display:block;padding:0;margin-bottom:5px;font-weight:700;font-size:13px}
+.f em{font-style:normal;font-weight:500;color:var(--muted)}
+.f input[type=text],.f input[type=tel],.f input[type=number],.f select,.f textarea{width:100%;padding:9px 12px;border:1px solid #b9cfe6;border-radius:8px;background:#f6faff}
+.f textarea{min-height:54px;resize:vertical;display:block}
+.bantu{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.salah{margin:4px 0 0;font-size:12.5px;font-weight:600;color:var(--merah)}
+.f.galat input,.f.galat select,.f.galat textarea{border-color:var(--merah);background:#fff8f7}
+.pil{display:flex;flex-wrap:wrap;gap:8px}
+.pil label{position:relative;padding:7px 13px;border:1px solid #a9c6e6;border-radius:8px;background:#fff;color:var(--biru);font-weight:600;font-size:13px;cursor:pointer}
+.pil label:hover{background:var(--soft)}
+.pil input{position:absolute;opacity:0;pointer-events:none}
+.pil label:has(:checked){background:var(--biru);border-color:var(--biru);color:#fff}
+.f.galat .pil label{border-color:var(--merah)}
+.centang{display:flex!important;gap:10px;align-items:flex-start;cursor:pointer;font-weight:600!important;margin:0!important}
+.centang input{appearance:none;flex:none;width:24px;height:24px;margin:-2px 0 0;border:2px solid #6c9bcc;border-radius:8px;background:#fff center/16px no-repeat;cursor:pointer}
+.centang input:checked{border-color:var(--biru);background-color:var(--biru);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* petunjuk foto di samping kotaknya supaya bagian ini langsung terlihat */
+[data-k=foto]{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center}
+[data-k=foto] > label,[data-k=foto] > .salah{grid-column:1/-1}
+.foto{display:flex;flex-wrap:wrap;gap:10px}
+.foto figure{position:relative;margin:0;width:84px;font-size:11px;color:var(--muted);text-align:center}
+.foto img{display:block;width:84px;height:84px;object-fit:cover;border-radius:8px}
+.foto figure button{position:absolute;right:4px;top:4px;width:24px;height:24px;padding:0;border:0;border-radius:8px;background:#fff;color:var(--merah);font-weight:800}
+.tambah{position:relative;display:grid!important;place-items:center;width:84px;height:84px;margin:0!important;border:2px dashed #6c9bcc;border-radius:8px;background:#f6faff;color:var(--biru);cursor:pointer;text-align:center;font-size:12px!important}
+.tambah input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.tambah:has(:focus-visible){outline:3px solid #f2a900;outline-offset:2px}
+
+/* periksa dan selesai */
+.blok{margin-bottom:12px;border-radius:8px;background:#e6f1fc;padding:11px 14px}
+.blok h3{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;letter-spacing:0}
+.blok h3 button{border:0;background:none;color:var(--biru);font-weight:700;font-size:13px;text-decoration:underline;padding:4px}
+.blok dl{display:grid;grid-template-columns:170px 1fr;gap:4px 14px;margin:4px 0 0;font-size:13px}
+.blok dt{color:#43587a}
+.blok dd{margin:0;font-weight:600;overflow-wrap:anywhere;white-space:pre-line}
+.tiket{margin:14px 0;padding:16px 18px;border-radius:8px;background:var(--gradasi);color:#fff}
+.tiket b{display:block;font-size:26px;font-weight:800;color:var(--kuning);letter-spacing:.02em}
+.lanjut{margin:0 0 16px;padding-left:20px}
+.lanjut li{margin-bottom:5px}
+.aksi{display:flex;flex-wrap:wrap;gap:10px}
+
+@media (max-width:719px){
+  .app{gap:7px;padding:8px}
+  .rel,.kanan{display:none}
+  .atas{display:flex;align-items:center;gap:8px}
+  .balik{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--biru);color:#fff;text-decoration:none;font-weight:700}
+  .atas h1{position:static;width:auto;height:auto;clip-path:none;font-size:16px}
+  .contoh{margin-left:auto;padding:4px 8px;font-size:10.5px}
+  .tab{padding:0;gap:4px;overflow:visible}
+  .tab button{flex:1;justify-content:center;padding:6px 4px;font-size:13.5px}
+  .tab button:not(.kini){font-size:0;gap:0}
+  .tab .kini{flex:3;background:#fff}
+  form{flex:1;border-radius:14px}
+  .isi{padding:13px 12px}
+  .isi h2{font-size:17px}
+  .kaki{padding:8px 12px}
+  .kaki .btn{flex:1}
+  .perlu,.grid,[data-k=foto]{grid-template-columns:1fr}
+  .perlu{gap:8px}
+  .perlu label{display:grid;grid-template-columns:auto 1fr;gap:0 11px;padding:9px 10px}
+  .perlu .gambar{grid-row:1/4;align-self:center;margin:0}
+  .perlu small{padding-top:3px}
+  .f input[type=text],.f input[type=tel],.f input[type=number],.f select,.f textarea{font-size:16px}
+  .pil label{padding:9px 12px}
+  .blok dl{grid-template-columns:1fr;gap:0}
+  .blok dd{margin-bottom:6px}
+  .aksi .btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rel">
+    <!-- irisan umbi sarang semut (Myrmecodia) -->
+    <svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#004282"/><path fill="#fff" d="M21 8c9-1 17 5 17 14 1 10-6 15-16 15S6 32 6 23 12 9 21 8Z"/><path fill="none" stroke="#004282" stroke-width="2.600" stroke-linecap="round" d="M11 25c4-1 3-6 7-6s4 5 8 4 2-8 7-8M18 19c-1-3 1-5 4-5M26 23c0 4-5 4-5 8M31 21c3 1 3 5 1 7"/></svg>
+    <nav aria-label="Pintasan">
+      <a href="index.html" data-ikon="beranda">Beranda</a>
+      <a href="form.html" data-ikon="ajukan" aria-current="page">Ajukan</a>
+      <a href="https://marcomartinomarch2005.github.io/tarif_pnbp_2026/" target="_blank" rel="noopener" data-ikon="biaya">Biaya</a>
+      <a href="https://wa.me/6282217727111" target="_blank" rel="noopener" data-ikon="kontak" aria-label="WhatsApp ULPK BBPOM di Jayapura">WA</a>
+    </nav>
+    <span class="ganjal"></span>
+  </aside>
+  <div class="atas">
+    <a class="balik" href="index.html" aria-label="Kembali ke portal Sarang Semut">←</a>
+    <h1>Ajukan Layanan</h1>
+    <span class="contoh" id="contoh" hidden></span>
+  </div>
+  <nav class="tab" id="langkah" aria-label="Langkah pengisian"></nav>
+    <form id="form" novalidate>
+      <div class="isi" id="isi"></div>
+      <div class="kaki" id="kaki">
+        <button type="button" class="btn" id="mundur">Kembali</button>
+        <button type="submit" class="btn utama" id="maju">Lanjut</button>
+      </div>
+    </form>
+  <aside class="kanan">
+    <section class="kartu info" id="info"></section>
+    <section class="bantuan">
+      <h2>Butuh bantuan?</h2>
+      <p>WhatsApp 0822-1772-7111<br>Senin–Kamis 07.30–16.00 WIT<br>Jumat 07.30–16.30 WIT</p>
+      <a class="tombol" href="https://wa.me/6282217727111" target="_blank" rel="noopener">Tanya petugas</a>
+    </section>
+  </aside>
+</div>
+
+<script src="pengaturan.js"></script>
+<script src="ikon.js"></script>
+<script>
+// Isian dikirim ke Apps Script (API_URL di pengaturan.js). Tanpa API_URL, semua berjalan di browser saja.
+// Aturan isian di sini juga diperiksa ulang di server; ubah keduanya bersamaan (google_apps_script/Code.gs).
+// Janji waktu diambil dari SK Standar Pelayanan BBPOM di Jayapura 2026.
+const PERLU = {
+  uji:{nama:"Uji sampel", ket:"Pengujian obat dan makanan di laboratorium", label:"Berbayar sesuai tarif PNBP", kode:"UJI", w:["#004282","#fff"],
+    info:"Petugas memeriksa dulu apakah sampel bisa diuji. Permohonan resminya dilanjutkan di SIPT.",
+    lanjut:["Petugas memeriksa apakah sampel Anda bisa diuji di sini, lalu mengabari lewat WhatsApp.","Bila bisa, buat akun dan ajukan permohonan uji di SIPT.","Serahkan sampel, lalu bayar sesuai tagihan resmi."],
+    tombol:["Buka SIPT","https://sipt.pom.go.id/pihak-3/login"]},
+  informasi:{nama:"Minta informasi", ket:"Tanya soal obat, kosmetik, pangan, atau perizinannya", label:"Gratis, 1 hari kerja", kode:"INF", w:["#007a3d","#fff"],
+    info:"Gratis. Permintaan informasi dijawab dalam 1 hari kerja.",
+    lanjut:["Petugas menjawab lewat WhatsApp dalam 1 hari kerja."]},
+  pengaduan:{nama:"Laporkan produk", ket:"Produk tanpa izin edar, rusak, palsu, atau merugikan", label:"Gratis", kode:"ADU", w:["#c4321c","#fff"],
+    info:"Gratis. Laporan yang perlu dirujuk selesai dalam 5 hari kerja bila hasilnya berupa informasi, atau 14 hari kerja tanpa pemeriksaan lapangan.",
+    lanjut:["Simpan produk dan kemasannya sebagai bukti.","Petugas menghubungi Anda lewat WhatsApp untuk klarifikasi.","Laporan yang perlu pemeriksaan lapangan selesai paling lama 60 hari kerja."]},
+  umkm:{nama:"Pendampingan UMKM", ket:"SAGU EMAS PAPUA, bantuan menuju izin edar dan sertifikasi", label:"Untuk pangan, obat tradisional, kosmetik", kode:"SGU", w:["#ffd335","#0f2747"],
+    info:"KTP, NPWP, denah, dan dokumen lain belum perlu sekarang. Petugas memintanya setelah verifikasi awal.",
+    lanjut:["Petugas memeriksa data usaha Anda, lalu menghubungi lewat WhatsApp.","Siapkan dokumen seperti NIB, denah tempat produksi, dan rancangan label."]},
+};
+const LANGKAH = ["Keperluan","Data diri","Rincian","Periksa"];
+
+const cekWa = v => /^(0|62)8\d{8,11}$/.test(v.replace(/[\s().+-]/g,"")) || "Tulis nomor seluler yang benar, misalnya 0812 3456 7890.";
+const cekUmur = v => (/^\d+$/.test(v) && +v >= 10 && +v <= 110) || "Tulis umur dalam angka, misalnya 35.";
+const cekNib = v => /^\d{13}$/.test(v.replace(/\s/g,"")) || "NIB terdiri dari 13 angka.";
+const cekJumlah = v => (/^\d{1,5}$/.test(v) && +v >= 1) || "Isi jumlah sampel dalam angka, minimal 1.";
+
+// k: kunci, l: label, t: tipe, w: wajib, u: untuk keperluan apa, j: tampil jika
+const DIRI = [
+  {k:"nama", l:"Nama lengkap", w:1, auto:"name"},
+  {k:"wa", l:"Nomor WhatsApp", t:"tel", w:1, cek:cekWa, auto:"tel", b:"Petugas menghubungi Anda lewat nomor ini."},
+  {k:"umur", l:"Umur", t:"number", w:1, cek:cekUmur, u:["informasi","pengaduan"]},
+  {k:"kerja", l:"Pekerjaan", w:1, u:["informasi","pengaduan"]},
+  {k:"alamat", l:"Alamat", t:"area", m:500, w:1, penuh:1, auto:"street-address", b:"Jalan, kelurahan atau kampung, distrik, dan kabupaten/kota."},
+];
+const RINCI = {
+  uji:[
+    {k:"jenis", l:"Jenis sampel", t:"pil", w:1, o:["Pangan","Obat","Obat tradisional","Suplemen kesehatan","Kosmetik","Lainnya"]},
+    {k:"jenis_lain", l:"Sebutkan jenis sampelnya", w:1, penuh:1, j:d => d.jenis === "Lainnya"},
+    {k:"sampel", l:"Nama sampel", w:1, ph:"Misalnya air minum isi ulang"},
+    {k:"jumlah", l:"Jumlah sampel", t:"number", w:1, cek:cekJumlah},
+    {k:"parameter", l:"Parameter uji", t:"area", m:1500, w:1, penuh:1, b:'Boleh lebih dari satu. Belum yakin? Lihat pilihannya di <a href="https://marcomartinomarch2005.github.io/tarif_pnbp_2026/" target="_blank" rel="noopener">Simulasi Biaya Pengujian</a>, atau tulis tujuan ujinya.'},
+    {k:"usaha", l:"Nama usaha atau instansi", penuh:1},
+  ],
+  informasi:[
+    {k:"topik", l:"Tentang apa?", t:"pil", w:1, o:["Legalitas produk","Keamanan produk","Izin edar dan sertifikasi","Lainnya"]},
+    {k:"tanya", l:"Pertanyaan Anda", t:"area", m:3000, w:1, penuh:1, b:"Sebutkan nama produknya bila pertanyaan menyangkut produk tertentu."},
+  ],
+  pengaduan:[
+    {k:"produk", l:"Nama produk", w:1, b:"Sesuai yang tertulis di kemasan."},
+    {k:"izin", l:"Nomor izin edar", m:60, b:"Di dekat nama produsen, bila ada."},
+    {k:"beli", l:"Tempat membeli", w:1, penuh:1, ph:"Nama toko dan lokasinya, atau nama toko online"},
+    {k:"kejadian", l:"Apa yang terjadi?", t:"area", m:3000, w:1, penuh:1, b:"Ceritakan masalahnya dan kapan terjadinya."},
+    {k:"foto", l:"Foto produk atau bukti", t:"foto", penuh:1, b:"Maksimal 3 foto, ukurannya dikecilkan otomatis. Video bisa dikirim lewat WhatsApp saat petugas menghubungi Anda."},
+  ],
+  umkm:[
+    {k:"usaha", l:"Nama usaha", w:1, ph:"Misalnya Akom Bakeri Mandiri"},
+    {k:"merek", l:"Merek dagang", b:"Kosongkan bila belum punya."},
+    {k:"bidang", l:"Jenis usaha", t:"pil", w:1, o:["Pangan","Obat tradisional","Kosmetik"]},
+    {k:"pirt", l:"Sudah punya nomor PIRT?", t:"pil", w:1, o:["Sudah","Belum"], sebaris:1, j:d => d.bidang === "Pangan"},
+    {k:"pisah", l:"Tempat produksi terpisah dari dapur rumah?", t:"pil", w:1, o:["Ya","Tidak"], sebaris:1},
+    {k:"bentuk", l:"Produk yang dibuat", w:1, penuh:1, ph:"Misalnya keripik, sabun mandi cair, atau kapsul"},
+    {k:"punya_nib", l:"Sudah punya NIB?", t:"pil", w:1, o:["Sudah","Belum"], sebaris:1},
+    {k:"nib", l:"Nomor Induk Berusaha (NIB)", w:1, cek:cekNib, angka:1, j:d => d.punya_nib === "Sudah"},
+    // batas omzet disalin dari form SAGU EMAS PAPUA yang lama; menunggu kepastian acuan
+    {k:"skala", l:"Penjualan per tahun", t:"select", w:1, penuh:1, o:["Di bawah Rp1 miliar (mikro)","Rp1 miliar sampai Rp5 miliar (kecil)","Rp5 miliar sampai Rp20 miliar (menengah)","Belum produksi atau belum berjualan"]},
+    {k:"dibina", l:"Usaha saya dibina dinas atau instansi", t:"centang", penuh:1},
+    {k:"dinas", l:"Nama dinas atau instansi", w:1, penuh:1, j:d => d.dibina},
+    {k:"dinas_nama", l:"Nama kontak di instansi", j:d => d.dibina},
+    {k:"dinas_wa", l:"Nomor WhatsApp kontak", t:"tel", cek:cekWa, j:d => d.dibina},
+  ],
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const d = {foto:[]};
+let langkah = 0, selesai = false, mengirim = false, hasil = null;
+// satu kunci per pengisian: kirim ulang setelah koneksi putus tidak menjadi dua tiket
+const kunci = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2,"0")).join("");
+if (!API_URL || UJI){ $("contoh").hidden = false; $("contoh").textContent = API_URL ? "Versi uji" : "Contoh, tidak terkirim"; }
+
+const isian = n => (n === 1 ? DIRI.filter(f => !f.u || f.u.includes(d.perlu)) : n === 2 ? RINCI[d.perlu] : []);
+const tampil = f => !f.j || !!f.j(d);
+
+function kolom(f){
+  const id = "f-" + f.k, v = d[f.k] ?? "", ops = f.w ? "" : " <em>(opsional)</em>";
+  const kelas = "f" + (f.penuh || (f.t === "pil" && !f.sebaris) ? " penuh" : "");
+  const ekor = (f.b ? `<p class="bantu" id="b-${f.k}">${f.b}</p>` : "") + `<p class="salah" id="s-${f.k}" hidden></p>`;
+  const atr = `id="${id}" name="${f.k}" aria-describedby="${f.b ? "b-" + f.k + " " : ""}s-${f.k}"${f.w ? " required" : ""}${f.auto ? ` autocomplete="${f.auto}"` : ""}${f.ph ? ` placeholder="${esc(f.ph)}"` : ""} maxlength="${f.m || (f.t === "tel" ? 25 : 120)}"`;
+  if (f.t === "pil") return `<fieldset class="${kelas}" data-k="${f.k}" aria-describedby="s-${f.k}"><legend>${f.l}${ops}</legend><div class="pil">` +
+    f.o.map((o,i) => `<label><input type="radio" name="${f.k}" value="${esc(o)}"${i ? "" : ` id="${id}"`}${v === o ? " checked" : ""}>${esc(o)}</label>`).join("") + `</div>${ekor}</fieldset>`;
+  if (f.t === "centang") return `<div class="${kelas}" data-k="${f.k}"><label class="centang"><input type="checkbox" ${atr}${v ? " checked" : ""}>${f.l}</label>${ekor}</div>`;
+  if (f.t === "foto") return `<div class="${kelas}" data-k="foto"><label for="${id}">${f.l}${ops}</label><div class="foto" id="foto"></div>${ekor}</div>`;
+  const isi = f.t === "area" ? `<textarea ${atr}>${esc(v)}</textarea>`
+    : f.t === "select" ? `<select ${atr}><option value="">Pilih</option>${f.o.map(o => `<option${v === o ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`
+    : `<input type="${f.t || "text"}" ${atr}${f.t === "number" ? ' min="1"' : ""}${f.angka ? ' inputmode="numeric"' : ""} value="${esc(v)}">`;
+  return `<div class="${kelas}" data-k="${f.k}"><label for="${id}">${f.l}${ops}</label>${isi}${ekor}</div>`;
+}
+
+function gambarFoto(){
+  const el = $("foto");
+  if (!el) return;
+  el.innerHTML = d.foto.map((p,i) => `<figure><img src="${p.url}" alt="Foto ${i+1}"><button type="button" data-hapus="${i}" aria-label="Hapus foto ${i+1}">×</button>${p.kb} KB</figure>`).join("") +
+    (d.foto.length < 3 ? '<label class="tambah">+ Foto<input type="file" id="f-foto" accept="image/*" multiple aria-describedby="b-foto s-foto"></label>' : "");
+}
+
+// sisi terpanjang 1600px, JPEG
+async function kecilkan(file){
+  const bmp = await createImageBitmap(file), r = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(bmp.width * r)); c.height = Math.max(1, Math.round(bmp.height * r));
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  const url = c.toDataURL("image/jpeg", .8);
+  return {url, kb: Math.max(1, Math.round((url.length - 23) * .75 / 1024))};
+}
+
+function segarkan(){
+  for (const f of isian(langkah)){
+    const el = document.querySelector(`[data-k="${f.k}"]`);
+    if (el) el.hidden = !tampil(f);
+  }
+}
+
+function galat(k, pesan){
+  const s = $("s-" + k), el = document.querySelector(`[data-k="${k}"]`);
+  if (!s || !el) return;
+  s.textContent = pesan || "";
+  s.hidden = !pesan;
+  el.classList.toggle("galat", !!pesan);
+}
+
+function periksa(){
+  let pertama = null;
+  for (const f of isian(langkah)){
+    if (!tampil(f) || f.t === "foto" || f.t === "centang") continue;
+    const v = String(d[f.k] ?? "").trim();
+    const hasil = !v ? (f.w ? (f.t === "pil" || f.t === "select" ? "Pilih salah satu." : "Bagian ini perlu diisi.") : true) : (f.cek ? f.cek(v) : true);
+    galat(f.k, hasil === true ? "" : hasil);
+    if (hasil !== true) pertama ??= f.k;
+  }
+  if (pertama) $("f-" + pertama).focus();
+  return !pertama;
+}
+
+function ringkas(n){
+  const baris = isian(n).filter(tampil).map(f => {
+    if (f.t === "centang") return "";
+    if (f.t === "foto") return d.foto.length ? `<dt>Foto</dt><dd>${d.foto.length} foto</dd>` : "";
+    const v = String(d[f.k] ?? "").trim();
+    return v ? `<dt>${f.l.replace("?","")}</dt><dd>${esc(v)}</dd>` : "";
+  }).join("");
+  return `<div class="blok"><h3>${LANGKAH[n]}<button type="button" data-ke="${n}" aria-label="Ubah ${LANGKAH[n].toLowerCase()}">Ubah</button></h3><dl>${baris}</dl></div>`;
+}
+
+function gambar(){
+  const p = PERLU[d.perlu];
+  $("langkah").innerHTML = LANGKAH.map((l,i) => {
+    const kini = i === langkah && !selesai, lewat = i < langkah || selesai;
+    return `<button type="button" data-ke="${i}" class="${kini ? "kini" : lewat ? "lewat" : ""}" aria-label="Langkah ${i+1}: ${l}"${kini ? ' aria-current="step"' : ""}${lewat && !selesai ? "" : " disabled"}><span>${lewat ? "✓" : i+1}</span>${l}</button>`;
+  }).join("");
+  const urut = x => `<ol>${x.map((t,i) => `<li><span>${i+1}</span>${t}</li>`).join("")}</ol>`;
+  $("info").innerHTML = p && langkah
+    ? `<p class="judul-kecil">Keperluan Anda</p><h2>${p.nama}</h2><p>${p.info}</p>${selesai ? "" : `<p class="judul-kecil">Setelah dikirim</p>${urut(p.lanjut)}`}`
+    : `<p class="judul-kecil">Sebelum mulai</p>${urut(["Siapkan nomor WhatsApp yang aktif. Petugas menghubungi lewat nomor itu.","Untuk laporan produk, siapkan foto produk dan kemasannya.","Isian bertanda opsional boleh dikosongkan."])}`;
+  $("kaki").hidden = selesai;
+  $("mundur").style.visibility = langkah ? "visible" : "hidden";
+  $("maju").textContent = langkah === 3 ? "Kirim" : "Lanjut";
+  $("maju").className = "btn " + (langkah === 3 ? "kirim" : "utama");
+
+  let h;
+  if (selesai){
+    h = `<h2 tabindex="-1">${hasil.contoh ? "Permohonan selesai diisi" : "Permohonan terkirim"}</h2><p>${hasil.contoh ? "Ini contoh tampilan setelah terkirim. Tidak ada data yang dikirim." : "Data Anda sudah diterima BBPOM di Jayapura."}</p>
+      <div class="tiket">Nomor tiket${hasil.contoh ? " (contoh)" : ""}<b>${esc(hasil.tiket)}</b>Simpan nomor ini untuk menanyakan perkembangan.</div>
+      ${hasil.foto === "gagal" ? '<p class="salah" style="margin-bottom:14px">Laporan sudah masuk, tetapi fotonya gagal tersimpan. Kirim fotonya lewat WhatsApp saat petugas menghubungi Anda.</p>' : ""}
+      <h3 style="margin-bottom:6px">Langkah berikutnya</h3><ol class="lanjut">${p.lanjut.map(x => `<li>${x}</li>`).join("")}</ol>
+      <div class="aksi">${p.tombol ? `<a class="btn utama" href="${p.tombol[1]}" target="_blank" rel="noopener">${p.tombol[0]}</a>` : ""}<a class="btn" href="index.html">Kembali ke portal</a></div>`;
+  } else if (langkah === 0){
+    h = `<h2 tabindex="-1">Apa keperluan Anda?</h2><p>${API_URL && UJI ? "Halaman ini masih diuji. Isi dengan data contoh, jangan data asli." : "Pilih satu. Isian berikutnya menyesuaikan pilihan ini."}</p>
+      <div class="perlu" role="radiogroup" aria-label="Keperluan">${Object.entries(PERLU).map(([k,x]) =>
+        `<label><input type="radio" name="perlu" value="${k}"${d.perlu === k ? " checked" : ""}><span class="gambar" style="--w:${x.w[0]};--t:${x.w[1]}">${ikon(k)}</span><b>${x.nama}</b><span>${x.ket}</span><small>${x.label}</small></label>`).join("")}</div>
+      <p class="salah" id="s-perlu" role="alert" hidden>Pilih salah satu keperluan dulu.</p>`;
+  } else if (langkah === 3){
+    h = `<h2 tabindex="-1">Periksa sebelum dikirim</h2><p>${p.nama}</p>${ringkas(1)}${ringkas(2)}
+      <div class="f" data-k="setuju"><label class="centang"><input type="checkbox" id="f-setuju" name="setuju" aria-describedby="s-setuju"${d.setuju ? " checked" : ""}>Data ini benar, dan boleh dipakai BBPOM di Jayapura untuk memproses permohonan saya.</label><p class="salah" id="s-setuju" hidden></p></div><p class="salah" id="s-kirim" role="alert" hidden></p>`;
+  } else {
+    h = `<h2 tabindex="-1">${langkah === 1 ? "Data diri" : p.nama}</h2><p>${langkah === 1 ? "Dipakai petugas untuk menghubungi Anda." : p.ket + "."}</p><div class="grid">${isian(langkah).map(kolom).join("")}</div>`;
+  }
+  $("isi").innerHTML = h;
+  $("isi").scrollTop = 0;
+  gambarFoto(); segarkan();
+}
+
+function ke(n){ langkah = n; gambar(); $("isi").querySelector("h2").focus({preventScroll:true}); }
+
+$("form").addEventListener("input", async e => {
+  const el = e.target;
+  if (el.type === "file"){
+    const pilih = [...el.files], sisa = 3 - d.foto.length;
+    let pesan = pilih.length > sisa ? "Hanya 3 foto yang bisa dilampirkan." : "";
+    for (const f of pilih.slice(0, sisa)){
+      try { d.foto.push(await kecilkan(f)); }
+      catch { pesan = `“${f.name}” tidak bisa dibaca. Coba foto JPG atau PNG.`; }
+    }
+    gambarFoto(); galat("foto", pesan);
+    return;
+  }
+  d[el.name] = el.type === "checkbox" ? el.checked : el.value;
+  if (el.name === "perlu") $("s-perlu").hidden = true; else galat(el.name, "");
+  segarkan();
+});
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  if (langkah === 0){
+    if (!d.perlu){ $("s-perlu").hidden = false; return; }
+    return ke(1);
+  }
+  if (langkah < 3) return periksa() && ke(langkah + 1);
+  if (!d.setuju){ galat("setuju", "Centang dulu untuk mengirim."); $("f-setuju").focus(); return; }
+  kirim();
+});
+
+function sibuk(ya){
+  mengirim = ya;
+  $("maju").disabled = $("mundur").disabled = ya;
+  $("maju").textContent = ya ? "Mengirim…" : "Kirim";
+  $("isi").inert = $("langkah").inert = ya;
+}
+
+async function kirim(){
+  if (mengirim) return;
+  const p = PERLU[d.perlu];
+  if (!API_URL){
+    const t = new Date();
+    hasil = {contoh:true, tiket:`${p.kode}-${String(t.getFullYear()).slice(2)}${String(t.getMonth()+1).padStart(2,"0")}-001`};
+    selesai = true;
+    return ke(3);
+  }
+  const data = {dibina: !!d.dibina};
+  for (const f of [...isian(1), ...isian(2)]) if (f.t !== "foto" && f.t !== "centang" && tampil(f)) data[f.k] = String(d[f.k] ?? "").trim();
+  $("s-kirim").hidden = true;
+  sibuk(true);
+  let pesan = "";
+  try {
+    // tanpa header khusus, supaya browser tidak mengirim permintaan pendahuluan yang tidak dilayani Apps Script
+    const r = await fetch(API_URL, {method:"POST", signal:AbortSignal.timeout(90000),
+      body:JSON.stringify({perlu:d.perlu, kunci, setuju:true, data, foto:d.perlu === "pengaduan" ? d.foto.map(x => x.url) : []})});
+    const j = await r.json();
+    if (j.ok) hasil = j; else pesan = j.error;
+  } catch {
+    pesan = "Belum terkirim. Periksa koneksi internet, lalu tekan Kirim lagi. Isian Anda masih tersimpan di halaman ini.";
+  }
+  sibuk(false);
+  if (pesan){
+    $("s-kirim").textContent = pesan;
+    $("s-kirim").hidden = false;
+    $("s-kirim").scrollIntoView({block:"nearest"});
+    return;
+  }
+  selesai = true;
+  ke(3);
+}
+$("mundur").addEventListener("click", () => ke(langkah - 1));
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ke],[data-hapus]");
+  if (!b) return;
+  if (b.dataset.hapus){ d.foto.splice(+b.dataset.hapus, 1); gambarFoto(); galat("foto", ""); }
+  else ke(+b.dataset.ke);
+});
+
+// dari portal: form.html?perlu=uji langsung ke data diri
+const awal = new URLSearchParams(location.search).get("perlu");
+if (Object.hasOwn(PERLU, awal ?? "")){ d.perlu = awal; langkah = 1; }
+gambar();
+</script>
+</body>
+</html>

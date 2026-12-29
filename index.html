@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Portal pelayanan publik BBPOM di Jayapura: uji sampel, permintaan informasi, pengaduan produk, dan pendampingan UMKM.">
+<meta name="robots" content="noindex">
+<title>Sarang Semut · BBPOM di Jayapura</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="tema.css">
+<style>
+.cari{grid-area:1/3;align-self:center}
+.cari input{width:100%;height:40px;padding:0 14px;border:1px solid #b9cfe6;border-radius:8px;background:#f6faff}
+
+.utama{grid-area:2/2;display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
+
+/* video */
+.video{position:relative;flex:1;min-height:150px;border-radius:20px;overflow:hidden;background:#00264d;box-shadow:var(--shadow)}
+/* foto dibuat lebih lebar dari bingkai supaya wajah berada di kanan judul, di ukuran bingkai apa pun */
+.video::before{content:"";position:absolute;inset:0 -28% 0 0;background:linear-gradient(100deg,#003a73f5 0,#004282d9 24%,#00428200 45%),url("https://i.ytimg.com/vi/1vEbpWLbz5w/maxresdefault.jpg") 50% 30%/cover}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.nama{position:absolute;left:22px;top:20px;width:min(270px,60%);color:#fff}
+.nama h1{font-size:32px;line-height:1.1}
+.nama p{margin-top:6px;font-size:14px;line-height:1.4;color:#e3eefa}
+.putar{position:absolute;left:20px;bottom:18px;display:flex;align-items:center;gap:12px;padding:0;border:0;background:none;color:#fff;font-size:13px;font-weight:700;text-align:left}
+.putar i{position:relative;flex:none;width:56px;height:56px;border-radius:50%;background:var(--kuning);box-shadow:0 0 0 5px #ffffff40,0 4px 14px #00000050}
+.putar i::after{content:"";position:absolute;left:22px;top:18px;border-left:16px solid var(--ink);border-block:10px solid transparent}
+.putar:hover i{background:#ffdf66}
+.tutup{position:absolute;right:12px;top:12px;z-index:1;height:34px;padding:0 12px;border:0;border-radius:8px;background:#fff;color:var(--biru);font-size:13px;font-weight:700}
+.main .nama,.main .putar,.main::before{visibility:hidden}
+
+/* daftar */
+.daftar{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.daftar h2{flex:none;padding:15px 16px 9px}
+.baris{flex:1;min-height:0;overflow:auto;padding:0 8px 8px;scrollbar-width:thin;scrollbar-color:#a9c6e6 transparent}
+.item{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:11px;margin-bottom:6px;padding:8px;border-radius:8px;background:#e6f1fc;color:var(--ink);text-decoration:none}
+.item:nth-child(even){background:#c7def4}
+.item:last-child{margin-bottom:0}
+.gambar{display:grid;place-items:center;width:52px;height:46px;border-radius:8px;background:var(--w);color:var(--t)}
+.gambar svg{width:25px;height:25px}
+.item b{display:block;font-size:13.5px;font-weight:700;line-height:1.3}
+.item small{display:block;margin-top:1px;font-size:11.5px;line-height:1.35;color:#43587a}
+.item:hover{background:var(--biru);color:#fff}
+.item:hover small{color:#cfe2f6}
+.kosong{padding:6px 8px 10px}
+.kosong a{font-weight:700}
+
+/* simulasi biaya */
+.tarif{flex:none;padding:16px;border-radius:20px;color:#fff;background:radial-gradient(120% 160% at 100% 0,#00a65173 0,transparent 55%),var(--gradasi);box-shadow:var(--shadow)}
+.tarif h2{font-size:17px}
+.tarif p{margin:3px 0 11px;font-size:13px;color:#ffffffd9}
+
+@media (max-width:719px){
+  /* pencarian, video ringkas, daftar, lalu sisanya; semua dalam satu gulungan */
+  .cari{align-self:stretch;flex:none;padding:0 12px 8px}
+  .cari input{font-size:16px;height:38px}
+  .gulung{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px 12px 12px}
+  .utama,.kanan{display:contents}
+  .video{order:1;flex:none;height:136px;min-height:0}
+  .video::before{right:-38%}
+  .main.video{height:auto;aspect-ratio:16/9}
+  .nama{left:14px;top:12px;width:64%}
+  .nama h1{font-size:22px}
+  .nama p{margin-top:3px;font-size:12px;line-height:1.35}
+  .putar{left:14px;bottom:12px;font-size:12px;gap:10px}
+  .putar i{width:38px;height:38px;box-shadow:0 0 0 3px #ffffff40}
+  .putar i::after{left:15px;top:12px;border-left-width:11px;border-block-width:7px}
+  .daftar{order:2;flex:none}
+  .daftar h2{padding:12px 14px 8px}
+  .baris{overflow:visible}
+  .tarif{order:3}
+  .cari-aktif .video,.cari-aktif .tarif{display:none}
+}
+@media (min-width:720px){.gulung{display:contents}}
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <aside class="rel">
+    <!-- irisan umbi sarang semut (Myrmecodia) -->
+    <svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#004282"/><path fill="#fff" d="M21 8c9-1 17 5 17 14 1 10-6 15-16 15S6 32 6 23 12 9 21 8Z"/><path fill="none" stroke="#004282" stroke-width="2.600" stroke-linecap="round" d="M11 25c4-1 3-6 7-6s4 5 8 4 2-8 7-8M18 19c-1-3 1-5 4-5M26 23c0 4-5 4-5 8M31 21c3 1 3 5 1 7"/></svg>
+    <nav aria-label="Pintasan">
+      <a href="index.html" data-ikon="beranda" aria-current="page">Beranda</a>
+      <a href="form.html" data-ikon="ajukan">Ajukan</a>
+      <a href="https://marcomartinomarch2005.github.io/tarif_pnbp_2026/" target="_blank" rel="noopener" data-ikon="biaya">Biaya</a>
+      <a href="https://wa.me/6282217727111" target="_blank" rel="noopener" data-ikon="kontak" aria-label="WhatsApp ULPK BBPOM di Jayapura">WA</a>
+    </nav>
+    <span class="ganjal"></span>
+  </aside>
+
+  <nav class="tab" id="tab" aria-label="Kelompok daftar"></nav>
+  <div class="cari"><input id="q" type="search" placeholder="Cari layanan atau peraturan" aria-label="Cari layanan atau peraturan"></div>
+
+  <main class="gulung" id="gulung">
+    <div class="utama">
+      <div class="video" id="video">
+        <div class="nama">
+          <h1>Sarang Semut</h1>
+          <p>Sarana Pelayanan Publik Secara Mudah dan Cepat Tanggap</p>
+        </div>
+        <button type="button" class="putar" id="putar"><i></i>Putar video profil</button>
+      </div>
+    </div>
+    <div class="kanan">
+      <section class="kartu daftar" aria-live="polite">
+        <h2 class="judul-kecil" id="judul"></h2>
+        <div class="baris" id="baris" tabindex="-1"></div>
+      </section>
+      <section class="tarif">
+        <h2>Simulasi Biaya Pengujian</h2>
+        <p>Hitung perkiraan tarif PNBP sebelum mengirim sampel.</p>
+        <a class="tombol" href="https://marcomartinomarch2005.github.io/tarif_pnbp_2026/" target="_blank" rel="noopener">Hitung biaya</a>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="pengaturan.js"></script>
+<script src="ikon.js"></script>
+<script>
+// Daftar ini langsung tampil, lalu diganti isi tab "menu" di Google Sheet bila server menjawab.
+// Urutan kolomnya sama: kelompok, judul, keterangan, url, kata_kunci, ikon.
+const KELOMPOK = [
+  {id:"layanan",   tab:"Layanan",   nama:"Ajukan layanan"},
+  {id:"masukan",   tab:"Masukan",   nama:"Beri masukan"},
+  {id:"peraturan", tab:"Peraturan", nama:"Peraturan"},
+  {id:"profil",    tab:"Profil",    nama:"Profil dan standar"},
+];
+const WARNA = [["#004282","#fff"],["#007a3d","#fff"],["#c4321c","#fff"],["#ffd335","#0f2747"]];
+const G = "https://docs.google.com/forms/d/e/", D = "https://drive.google.com/file/d/";
+const MENU_AWAL = [
+  // empat layanan ini memakai form terpadu (form.html); form Google lama tetap aktif sampai form baru siap
+  ["layanan","Uji sampel","Pengujian di laboratorium, sesuai tarif PNBP","form.html?perlu=uji","pengajuan pengujian lab","uji"],
+  ["layanan","Minta informasi","Obat, kosmetik, pangan, dan perizinan","form.html?perlu=informasi","permintaan tanya ulpk","informasi"],
+  ["layanan","Laporkan produk","Tanpa izin edar, rusak, atau palsu","form.html?perlu=pengaduan","pengaduan lapor keluhan konsumen ulpk","pengaduan"],
+  ["layanan","Pendampingan UMKM","SAGU EMAS PAPUA","form.html?perlu=umkm","izin edar usaha sertifikasi sertifikat","umkm"],
+  ["masukan","Survei Kepuasan Masyarakat","Nilai layanan yang Anda terima","https://sapaapip.pom.go.id/skm/unit?token=56bb9113d93022a7101791d546dd7a3bc6981956","skm ikm","bintang"],
+  ["masukan","Kotak Saran Digital","Sampaikan saran perbaikan",G+"1FAIpQLSeTUJPU-K9D_BaRp3Qp77lqT3vXuuRkDJ8-gBu5A4PLPYOkGg/viewform","kritik","saran"],
+  ["masukan","Survei Inovasi NUTRISI","Beri penilaian dan saran","https://www.bbpomjayapura.com/nutrisi","inovasi","lampu"],
+  ["peraturan","PerBPOM 28/2022","Standar pelayanan di lingkungan Badan POM",D+"1ffZrorHMLdpL55iqx_ZtssVsjWY13Cs3/view","perbpom","dokumen"],
+  ["peraturan","PerBPOM 9/2018","Tarif 50% dan Rp0 PNBP untuk usaha mikro, kecil, dan IRTP",D+"1rofrWSC8tNpiLAZ_s0OJTFPbNnAOjzU2/view","gratis umkm diskon perbpom","dokumen"],
+  ["peraturan","Kep. Kepala BPOM 489/2024","Penetapan tarif PNBP volatil jasa pengujian",D+"1JWAR3nxkPptFjnuAd9XzfCj3cikH-TfS/view","keputusan biaya","dokumen"],
+  ["peraturan","PMK 73/2024","Jenis dan tarif PNBP volatil pada obat dan makanan",D+"195u0oSNRwwIlREYHph1Z7x6beI9KYDmt/view","menteri keuangan biaya","dokumen"],
+  ["profil","Struktur Organisasi","BBPOM di Jayapura","https://jayapura.pom.go.id/profil#pills-struktur","profil pejabat","bagan"],
+  ["profil","Standar Pelayanan","BBPOM di Jayapura",D+"1OYAgChSbji_SuXho6J1mHiSo3FcOMUE4/preview","sop maklumat","dokumen"],
+];
+let MENU = [];
+function pakaiMenu(baris){
+  MENU = baris.map(([k,judul,ket,url,kunci,ik]) => ({k,judul,ket,url,kunci,ik}))
+    .filter(m => KELOMPOK.some(g => g.id === m.k) && m.judul && /^(https:\/\/|form\.html(\?|$))/.test(m.url));
+  for (const g of KELOMPOK) MENU.filter(m => m.k === g.id).forEach((m,i) => m.w = WARNA[i % WARNA.length]);
+}
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// link luar dibuka di tab baru, halaman portal sendiri tetap di bingkai yang sama
+const luar = u => /^https?:/.test(u);
+let pilih = "layanan";
+
+function tampilkan(){
+  const q = $("q").value.trim().toLowerCase();
+  const isi = MENU.filter(m => q ? (m.judul+" "+m.ket+" "+m.kunci).toLowerCase().includes(q) : m.k === pilih);
+  $("app").classList.toggle("cari-aktif", !!q);
+  $("judul").textContent = q ? "Hasil pencarian" : KELOMPOK.find(g => g.id === pilih).nama;
+  $("baris").innerHTML = isi.map(m =>
+    `<a class="item" href="${esc(m.url)}"${luar(m.url) ? ' target="_blank" rel="noopener"' : ""}><span class="gambar" style="--w:${m.w[0]};--t:${m.w[1]}">${ikon(Object.hasOwn(IKON, m.ik) ? m.ik : "dokumen")}</span><span><b>${esc(m.judul)}</b><small>${esc(m.ket)}</small></span></a>`
+  ).join("") || `<p class="kosong">Tidak ada yang cocok dengan “${esc(q)}”. Coba kata lain, atau kirim <a href="form.html?perlu=informasi">permintaan informasi</a>.</p>`;
+  $("baris").scrollTop = 0;
+  $("tab").innerHTML = KELOMPOK.map(g =>
+    `<button type="button" data-id="${g.id}" aria-pressed="${!q && g.id === pilih}"${!q && g.id === pilih ? ' class="kini"' : ""}>${g.tab}</button>`).join("");
+}
+
+$("tab").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  pilih = b.dataset.id;
+  $("q").value = "";
+  tampilkan();
+  $("tab").querySelector(".kini").focus();
+  // di ponsel daftar ada di bawah video: bawa ke layar
+  if (matchMedia("(max-width:719px)").matches) $("gulung").scrollTop = $("judul").parentElement.offsetTop - $("gulung").offsetTop - 4;
+});
+$("q").addEventListener("input", tampilkan);
+
+$("putar").addEventListener("click", () => {
+  $("video").classList.add("main");
+  $("video").insertAdjacentHTML("beforeend", '<iframe src="https://www.youtube-nocookie.com/embed/1vEbpWLbz5w?autoplay=1" title="Video profil Sarang Semut" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><button type="button" class="tutup">Tutup video</button>');
+  $("video").querySelector(".tutup").focus();
+});
+$("video").addEventListener("click", e => {
+  if (!e.target.closest(".tutup")) return;
+  $("video").querySelector("iframe").remove();
+  e.target.closest(".tutup").remove();
+  $("video").classList.remove("main");
+  $("putar").focus();
+});
+pakaiMenu(MENU_AWAL);
+tampilkan();
+if (API_URL) fetch(API_URL).then(r => r.json()).then(j => {
+  // daftar dari server dipakai hanya bila lengkap dan memang berbeda, supaya fokus pembaca tidak terganggu
+  if (!j.ok || !KELOMPOK.every(g => j.menu.some(m => m[0] === g.id)) || JSON.stringify(j.menu) === JSON.stringify(MENU_AWAL)) return;
+  pakaiMenu(j.menu);
+  tampilkan();
+}).catch(() => {});
+</script>
+</body>
+</html>
